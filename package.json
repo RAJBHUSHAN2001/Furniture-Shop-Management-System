@@ -1,0 +1,18 @@
+{
+  "name": "furniture-hub-mern",
+  "version": "1.0.0",
+  "description": "Root configuration to run the full MERN application together",
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:admin": "cd admin && npm install --legacy-peer-deps",
+    "postinstall": "npm run install:backend && npm run install:frontend && npm run install:admin",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:admin": "cd admin && npm start",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:admin\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
